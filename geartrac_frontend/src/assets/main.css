@@ -1,0 +1,142 @@
+@import './base.css';
+@import 'tailwindcss';
+
+/* daisyUI supplies dialog and menu behaviour; its two themes are mapped onto the
+   GearTRAC tokens in base.css so every component follows the system appearance. */
+@plugin 'daisyui' {
+  themes: false;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'geartrac-light';
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f2f7;
+  --color-base-300: #e5e5ea;
+  --color-base-content: #1c1c1e;
+  --color-primary: #e3a72f;
+  --color-primary-content: #1f1600;
+  --color-secondary: #e5e5ea;
+  --color-secondary-content: #1c1c1e;
+  --color-accent: #8a5a00;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1c1c1e;
+  --color-neutral-content: #ffffff;
+  --color-info: #0a63c9;
+  --color-info-content: #ffffff;
+  --color-success: #1d7a33;
+  --color-success-content: #ffffff;
+  --color-warning: #a14a00;
+  --color-warning-content: #ffffff;
+  --color-error: #c0262d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'geartrac-dark';
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1c1c1e;
+  --color-base-200: #000000;
+  --color-base-300: #2c2c2e;
+  --color-base-content: #f5f5f7;
+  --color-primary: #f2b632;
+  --color-primary-content: #1f1600;
+  --color-secondary: #2c2c2e;
+  --color-secondary-content: #f5f5f7;
+  --color-accent: #f2b632;
+  --color-accent-content: #1f1600;
+  --color-neutral: #f5f5f7;
+  --color-neutral-content: #1c1c1e;
+  --color-info: #64a8ff;
+  --color-info-content: #001a3a;
+  --color-success: #4cd964;
+  --color-success-content: #04210b;
+  --color-warning: #ffa94d;
+  --color-warning-content: #2a1600;
+  --color-error: #ff6b62;
+  --color-error-content: #2b0605;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Expose the semantic tokens as Tailwind utilities: text-gt-label, bg-gt-raised, … */
+@theme inline {
+  --color-gt-bg: var(--gt-bg);
+  --color-gt-raised: var(--gt-raised);
+  --color-gt-elevated: var(--gt-elevated);
+  --color-gt-fill: var(--gt-fill);
+  --color-gt-separator: var(--gt-separator);
+  --color-gt-label: var(--gt-label);
+  --color-gt-label-2: var(--gt-label-2);
+  --color-gt-label-3: var(--gt-label-3);
+  --color-gt-accent: var(--gt-accent);
+  --color-gt-on-accent: var(--gt-on-accent);
+  --color-gt-accent-ink: var(--gt-accent-ink);
+  --color-gt-accent-tint: var(--gt-accent-tint);
+  --color-gt-green: var(--gt-green);
+  --color-gt-green-tint: var(--gt-green-tint);
+  --color-gt-orange: var(--gt-orange);
+  --color-gt-orange-tint: var(--gt-orange-tint);
+  --color-gt-red: var(--gt-red);
+  --color-gt-red-tint: var(--gt-red-tint);
+  --font-gt: var(--gt-font);
+  --font-gt-mono: var(--gt-font-mono);
+}
+
+/* Element defaults */
+html {
+  font-size: 100%; /* respect the browser's text-size setting */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--gt-bg);
+  color: var(--gt-label);
+  font-family: var(--gt-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gt-accent-ink);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--gt-accent-tint);
+}
+
+/* Reduce Motion: no transitions or animations beyond a fade-free state change */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

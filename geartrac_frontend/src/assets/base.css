@@ -1,0 +1,126 @@
+/*
+ * GearTRAC design tokens
+ * ----------------------------------------------------------------------------
+ * One semantic token set for light and dark appearance, following the system
+ * setting (no in-app appearance switch). Contrast figures are WCAG ratios
+ * measured against the surface each token is meant for.
+ *
+ * Accent = Panicle Gold, from The Gold Panicles. It is reserved for the single
+ * primary action in a view, the selected navigation item, and slip signatures.
+ * Green / orange / red are status signals only, and always ship with an icon
+ * and a text label (never color alone).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --gt-bg: #f2f2f7; /* grouped background */
+  --gt-raised: #ffffff; /* lists, cards, sheets */
+  --gt-elevated: #ffffff; /* popovers, menus */
+  --gt-fill: rgb(118 118 128 / 0.12); /* search field, segmented track, gray buttons */
+  --gt-fill-strong: rgb(118 118 128 / 0.2);
+  --gt-separator: rgb(60 60 67 / 0.18);
+  --gt-separator-opaque: #d1d1d6;
+
+  /* Labels */
+  --gt-label: #1c1c1e; /* 17.0:1 on raised, 15.3:1 on bg */
+  --gt-label-2: #6c6c70; /* 5.2:1 on raised, 4.7:1 on bg */
+  --gt-label-3: #8e8e93; /* 3.3:1 — icons and disabled only, never body text */
+
+  /* Accent — Panicle Gold */
+  --gt-accent: #e3a72f; /* the logo gold; text on it uses --gt-on-accent (8.4:1) */
+  --gt-on-accent: #1f1600;
+  --gt-accent-ink: #8a5a00; /* gold as text/icon: 5.9:1 on raised, 5.3:1 on bg */
+  --gt-accent-tint: rgb(227 167 47 / 0.18);
+
+  /* Signals (text on raised / on tint) */
+  --gt-green: #1d7a33; /* 5.4:1 / 4.7:1 */
+  --gt-green-tint: #e3f4e6;
+  --gt-orange: #a14a00; /* 6.0:1 / 5.3:1 */
+  --gt-orange-tint: #fdeedd;
+  --gt-red: #c0262d; /* 5.9:1 / 4.8:1 */
+  --gt-red-tint: #fbe3e3;
+
+  /* Functional layer (glass) */
+  --gt-glass: rgb(246 246 248 / 0.72);
+  --gt-glass-border: rgb(0 0 0 / 0.08);
+  --gt-glass-blur: saturate(1.4) blur(24px);
+
+  /* Depth */
+  --gt-shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+  --gt-shadow-pop: 0 12px 40px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+
+  /* Type */
+  --gt-font: system-ui, -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --gt-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas,
+    monospace;
+
+  /* Shape and motion */
+  --gt-radius-s: 8px;
+  --gt-radius-m: 12px;
+  --gt-radius-l: 16px;
+  --gt-ease: cubic-bezier(0.2, 0, 0, 1);
+  --gt-dur: 160ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gt-bg: #000000;
+    --gt-raised: #1c1c1e;
+    --gt-elevated: #2c2c2e;
+    --gt-fill: rgb(118 118 128 / 0.24);
+    --gt-fill-strong: rgb(118 118 128 / 0.34);
+    --gt-separator: rgb(84 84 88 / 0.6);
+    --gt-separator-opaque: #38383a;
+
+    --gt-label: #f5f5f7; /* 15.6:1 on raised */
+    --gt-label-2: #a1a1a6; /* 6.6:1 on raised, 5.4:1 on elevated */
+    --gt-label-3: #6e6e73;
+
+    --gt-accent: #f2b632; /* text on it 9.8:1 */
+    --gt-on-accent: #1f1600;
+    --gt-accent-ink: #f2b632; /* 9.3:1 on raised */
+    --gt-accent-tint: rgb(242 182 50 / 0.16);
+
+    --gt-green: #4cd964; /* 9.3:1 / 7.7:1 */
+    --gt-green-tint: #17301c;
+    --gt-orange: #ffa94d; /* 8.9:1 / 7.5:1 */
+    --gt-orange-tint: #3a2610;
+    --gt-red: #ff6b62; /* 6.1:1 / 5.6:1 */
+    --gt-red-tint: #3b1a19;
+
+    --gt-glass: rgb(30 30 32 / 0.72);
+    --gt-glass-border: rgb(255 255 255 / 0.08);
+
+    --gt-shadow-card: none;
+    --gt-shadow-pop: 0 16px 48px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(255 255 255 / 0.1);
+  }
+}
+
+/* Increase Contrast: stronger secondary text, opaque separators, visible field edges */
+@media (prefers-contrast: more) {
+  :root {
+    --gt-label-2: #48484a;
+    --gt-separator: #8e8e93;
+    --gt-fill: rgb(118 118 128 / 0.22);
+    --gt-accent-ink: #6b4500;
+    --gt-glass: var(--gt-raised);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --gt-label-2: #d1d1d6;
+      --gt-separator: #8e8e93;
+      --gt-accent-ink: #ffcf66;
+    }
+  }
+}
+
+/* Reduce Transparency: the glass layer becomes opaque */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --gt-glass: var(--gt-raised);
+    --gt-glass-blur: none;
+  }
+}
