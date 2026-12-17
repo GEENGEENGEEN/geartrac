@@ -10,6 +10,7 @@ from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view
 
+from django.conf import settings
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.core.exceptions import ValidationError
@@ -40,7 +41,11 @@ def get_csrf_token(request):
 @receiver(post_save, sender=User)
 def check_email_domain(sender, instance, created, **kwargs):
     if created:
-        if not instance.email.endswith("@carsu.edu.ph"):
+        is_demo = (
+            settings.DEMO_LOGIN_ENABLED
+            and instance.email.lower() in [e.lower() for e in settings.DEMO_LOGIN_EMAILS]
+        )
+        if not instance.email.endswith("@carsu.edu.ph") and not is_demo:
             instance.delete()
             raise ValidationError({'error': "Only @carsu.edu.ph emails are allowed."})
         else:
@@ -119,6 +124,50 @@ class GoogleLogin(SocialLoginView):
                 samesite='Lax',
             )
 
+        return response
+
+"""
+    Demo sign-in (school project): email only, no password.
+    Only the emails in settings.DEMO_LOGIN_EMAILS are accepted, and the endpoint
+    responds 404 unless settings.DEMO_LOGIN_ENABLED is on.
+"""
+
+class DemoLoginView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        if not settings.DEMO_LOGIN_ENABLED:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+
+        email = str(request.data.get('email', '')).strip().lower()
+        if email not in [e.lower() for e in settings.DEMO_LOGIN_EMAILS]:
+            return Response(
+                { 'error': 'This email is not a demo account.' },
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        name = email.split('@')[0]
+        user, created = User.objects.get_or_create(
+            username=name,
+            defaults={'email': email, 'first_name': 'Demo', 'last_name': 'Account'},
+        )
+
+        # The post_save signal creates a Guest position for new users; promote it.
+        position, _ = Position.objects.get_or_create(user=user)
+        position.section = 'managerial'
+        position.designation = 'circulations_manager'
+        position.save()
+
+        token, _ = Token.objects.get_or_create(user=user)
+        response = Response({ 'message': 'Signed in' })
+        response.set_cookie(
+            'access_token',
+            token.key,
+            httponly=True,
+            secure=request.is_secure(),
+            samesite='Lax',
+        )
         return response
 
 class LogoutView(APIView):

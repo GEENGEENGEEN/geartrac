@@ -122,9 +122,9 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- About -->
-    <section class="px-4 md:px-8 mt-14 max-w-3xl mx-auto" aria-labelledby="about-title">
+    <section class="px-4 md:px-8 mt-14 max-w-6xl mx-auto" aria-labelledby="about-title">
       <h2 id="about-title" class="gt-title">About GearTRAC</h2>
-      <p class="mt-3 gt-body text-gt-label-2">
+      <p class="mt-3 gt-body text-gt-label-2 max-w-3xl">
         The GearTRAC Gear Management System was created for The Gold Panicles, the official student
         publication of Caraga State University, to streamline the management of equipment and
         supplies. Replacing the paper-based processes with features like digital borrower’s slips,

@@ -2,8 +2,6 @@ import axios from 'axios'
 import { ref, reactive } from 'vue'
 
 import { googleSdkLoaded } from 'vue3-google-login'
-import google_keys from '../../google_keys.json'
-
 /**
  *
  * CSRF AND HTTP-ONLY COOKIE TOKEN AUTHENTICATION
@@ -89,6 +87,31 @@ const retrievePermissionLevel = async () => {
   }
 }
 
+/**
+ *
+ * DEMO SIGN-IN (school project)
+ * Email only, no password. The backend only accepts the demo emails listed in its
+ * DEMO_LOGIN_EMAILS setting. Enabled in `npm run dev`, or in a build with
+ * VITE_DEMO_LOGIN=true.
+ *
+ */
+
+export const demoLoginEnabled =
+  import.meta.env.DEV || import.meta.env.VITE_DEMO_LOGIN === 'true'
+
+export async function demoLogIn(email) {
+  try {
+    await auth.post('demo-login/', { email })
+    window.location.href = '/dashboard'
+  } catch (error) {
+    authNotify.messageTitle = 'Error'
+    authNotify.message = error.response
+      ? error.response.data?.error || 'Demo sign-in is not available.'
+      : 'Can’t reach the backend at localhost:8000. Start it with: python manage.py runserver 8000'
+    authNotify.error = true
+  }
+}
+
 checkGuest()
 // Initialize authentication state
 const initAuth = async () => {
@@ -116,7 +139,7 @@ export async function authLogIn() {
   googleSdkLoaded((google) => {
     google.accounts.oauth2
       .initCodeClient({
-        client_id: google_keys.web.client_id,
+        client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
         scope: 'email profile',
         redirect_uri: 'http://localhost:8000/api/v1/auth/google/callback/',
         callback: (response) => {

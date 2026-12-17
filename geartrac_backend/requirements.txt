@@ -1,0 +1,15 @@
+Django>=5.2,<5.3
+djangorestframework
+django-allauth[socialaccount]
+dj-rest-auth
+django-cors-headers
+django-extensions
+django-celery-beat
+channels
+daphne
+celery
+redis
+python-dotenv
+PyJWT
+pytz
+psycopg2-binary

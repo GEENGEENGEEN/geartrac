@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -26,6 +27,15 @@ SECRET_KEY = 'django-insecure-8!lhu2f4%vi=)1fac14$zw*f4qx-od3ha^ll(avqsot&$9oaoq
 DEBUG = True
 
 ALLOWED_HOSTS = []
+
+# Demo sign-in (school project): lets the accounts listed below sign in with just their
+# email, no password. Only these exact emails are accepted. Defaults to on only while
+# DEBUG is on; set DEMO_LOGIN_ENABLED=false in the environment to switch it off anywhere.
+DEMO_LOGIN_ENABLED = os.getenv('DEMO_LOGIN_ENABLED', str(DEBUG)).lower() == 'true'
+DEMO_LOGIN_EMAILS = [
+    'meepoo.dev@gmail.com',
+    'test.acc@carsu.edu.ph',
+]
 
 INSTALLED_APPS = [
     'daphne',
@@ -99,16 +109,26 @@ from dotenv import load_dotenv
 import os
 load_dotenv('../.env')
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME'),
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST'),
-        'PORT': os.getenv('DB_PORT'),
+if os.getenv('DB_NAME'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME'),
+            'USER': os.getenv('DB_USER'),
+            'PASSWORD': os.getenv('DB_PASSWORD'),
+            'HOST': os.getenv('DB_HOST'),
+            'PORT': os.getenv('DB_PORT'),
+        }
     }
-}
+else:
+    # No Postgres configured: fall back to a local SQLite file for development.
+    # (Fuzzy search uses Postgres trigram similarity and won't work on SQLite.)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 # DATABASES = {
 #     'default': {

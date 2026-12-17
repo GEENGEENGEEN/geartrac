@@ -1,8 +1,10 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import {
   authLogIn,
   authLogOut,
+  demoLogIn,
+  demoLoginEnabled,
   isAuthenticated,
   isGuest,
   userDetails,
@@ -11,6 +13,24 @@ import {
 import { roleName, initials } from "@/lib/ui";
 import Notify from "@/components/Notify.vue";
 import BrandMark from "@/components/BrandMark.vue";
+
+const showDemoForm = ref(false);
+const demoEmail = ref("");
+const submitting = ref(false);
+
+function onContinueWithGoogle() {
+  if (demoLoginEnabled) {
+    showDemoForm.value = true;
+  } else {
+    authLogIn();
+  }
+}
+
+async function submitDemo() {
+  submitting.value = true;
+  await demoLogIn(demoEmail.value.trim());
+  submitting.value = false;
+}
 
 const signedIn = computed(() => isAuthenticated.value || isGuest.value);
 const userInitials = computed(() =>
@@ -31,9 +51,38 @@ const userInitials = computed(() =>
           Use your <span class="font-semibold text-gt-label">@carsu.edu.ph</span> Google account.
           Other accounts can’t sign in.
         </p>
-        <button class="mt-6 gt-btn gt-btn-prominent gt-btn-lg gt-btn-block" @click="authLogIn">
+        <button
+          v-if="!showDemoForm"
+          class="mt-6 gt-btn gt-btn-prominent gt-btn-lg gt-btn-block"
+          @click="onContinueWithGoogle"
+        >
           Continue with Google
         </button>
+
+        <!-- Demo sign-in: email only, no password -->
+        <form v-else class="mt-6 text-left" @submit.prevent="submitDemo">
+          <label for="demo-email" class="gt-footnote font-semibold text-gt-label-2">Email</label>
+          <input
+            id="demo-email"
+            v-model="demoEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="name@gmail.com"
+            required
+            autofocus
+            class="gt-field mt-1.5 w-full"
+          />
+          <button
+            type="submit"
+            class="mt-4 gt-btn gt-btn-prominent gt-btn-lg gt-btn-block"
+            :disabled="submitting"
+          >
+            Continue
+          </button>
+          <p class="mt-3 gt-footnote text-gt-label-2 text-center">
+            Demo sign-in. Enter your demo account email, no password needed.
+          </p>
+        </form>
       </section>
 
       <!-- Signed in -->

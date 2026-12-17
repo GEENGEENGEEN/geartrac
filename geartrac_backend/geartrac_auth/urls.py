@@ -6,6 +6,7 @@ from .views import *
 urlpatterns = [
     path('csrf/', get_csrf_token, name='csrf_token'),
     path('google/', GoogleLogin.as_view(), name='google_login'),
+    path('demo-login/', DemoLoginView.as_view(), name='demo_login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('validate/', ValidateView.as_view(), name='validate'),
     path('guest/', GuestView.as_view(), name='guest'),
