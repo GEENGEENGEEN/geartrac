@@ -141,22 +141,33 @@ class DemoLoginView(APIView):
             return Response(status=status.HTTP_404_NOT_FOUND)
 
         email = str(request.data.get('email', '')).strip().lower()
-        if email not in [e.lower() for e in settings.DEMO_LOGIN_EMAILS]:
+        accounts = {e.lower(): profile for e, profile in settings.DEMO_LOGIN_ACCOUNTS.items()}
+        account = accounts.get(email)
+        if account is None:
             return Response(
                 { 'error': 'This email is not a demo account.' },
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        name = email.split('@')[0]
-        user, created = User.objects.get_or_create(
-            username=name,
-            defaults={'email': email, 'first_name': 'Demo', 'last_name': 'Account'},
-        )
+        user = User.objects.filter(email__iexact=email).first()
+        if user is None:
+            user, _ = User.objects.get_or_create(
+                username=account['username'],
+                defaults={
+                    'email': email,
+                    'first_name': account['first_name'],
+                    'last_name': account['last_name'],
+                },
+            )
+        user.email = email
+        user.first_name = account['first_name']
+        user.last_name = account['last_name']
+        user.save()
 
-        # The post_save signal creates a Guest position for new users; promote it.
+        # The post_save signal creates a Guest position for new users; apply the demo role.
         position, _ = Position.objects.get_or_create(user=user)
-        position.section = 'managerial'
-        position.designation = 'circulations_manager'
+        position.section = account['section']
+        position.designation = account['designation']
         position.save()
 
         token, _ = Token.objects.get_or_create(user=user)

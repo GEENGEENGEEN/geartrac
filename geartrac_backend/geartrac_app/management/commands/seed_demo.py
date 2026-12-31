@@ -10,10 +10,10 @@ from geartrac_auth.models import Position
 
 
 MANAGER = {
-    'username': 'meepoo.dev',
-    'email': 'meepoo.dev@gmail.com',
-    'first_name': 'Meepoo',
-    'last_name': 'Dev',
+    'username': 'geencaille.malaguena',
+    'email': 'geencaille.malaguena@carsu.edu.ph',
+    'first_name': 'Geencaille',
+    'last_name': 'Malaguena',
     'section': 'managerial',
     'designation': 'circulations_manager',
 }
@@ -56,6 +56,10 @@ def make_user(username, email, first, last, section, designation):
         username=username,
         defaults={'email': email, 'first_name': first, 'last_name': last},
     )
+    user.email = email
+    user.first_name = first
+    user.last_name = last
+    user.save()
     # The post_save signal creates a Guest position; give the user a real one.
     position, _ = Position.objects.get_or_create(user=user)
     position.section = section

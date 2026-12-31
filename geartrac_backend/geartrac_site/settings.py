@@ -32,10 +32,23 @@ ALLOWED_HOSTS = []
 # email, no password. Only these exact emails are accepted. Defaults to on only while
 # DEBUG is on; set DEMO_LOGIN_ENABLED=false in the environment to switch it off anywhere.
 DEMO_LOGIN_ENABLED = os.getenv('DEMO_LOGIN_ENABLED', str(DEBUG)).lower() == 'true'
-DEMO_LOGIN_EMAILS = [
-    'meepoo.dev@gmail.com',
-    'test.acc@carsu.edu.ph',
-]
+DEMO_LOGIN_ACCOUNTS = {
+    'geencaille.malaguena@carsu.edu.ph': {
+        'username': 'geencaille.malaguena',
+        'first_name': 'Geencaille',
+        'last_name': 'Malaguena',
+        'section': 'managerial',
+        'designation': 'circulations_manager',
+    },
+    'maria.santos@carsu.edu.ph': {
+        'username': 'maria.santos',
+        'first_name': 'Maria',
+        'last_name': 'Santos',
+        'section': 'staff',
+        'designation': 'photojournalist',
+    },
+}
+DEMO_LOGIN_EMAILS = list(DEMO_LOGIN_ACCOUNTS)
 
 INSTALLED_APPS = [
     'daphne',

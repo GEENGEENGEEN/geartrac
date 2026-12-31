@@ -67,7 +67,7 @@ const userInitials = computed(() =>
             v-model="demoEmail"
             type="email"
             autocomplete="email"
-            placeholder="name@gmail.com"
+            placeholder="name@carsu.edu.ph"
             required
             autofocus
             class="gt-field mt-1.5 w-full"
@@ -79,9 +79,6 @@ const userInitials = computed(() =>
           >
             Continue
           </button>
-          <p class="mt-3 gt-footnote text-gt-label-2 text-center">
-            Demo sign-in. Enter your demo account email, no password needed.
-          </p>
         </form>
       </section>
 
