@@ -8,11 +8,11 @@ A first-time Google sign-in creates a **guest** account. An administrator then a
 
 GROUP MEMBERS:
 
-Jules Leo Reserva - Lead Developer
-Geen Caille Malagueña - System Testing and Maintenance
-Christoper Isiderio - UI/UX & HCI
-John Carlo Tecson - Systems Analysis
-Benjamin Pariñas - Documentation
+<div>Jules Leo Reserva - Lead Developer</div>
+<div>Geen Caille Malagueña - System Testing and Maintenance</div>
+<div>Christoper Isiderio - UI/UX & HCI</div>
+<div>John Carlo Tecson - Systems Analysis</div>
+<div>Benjamin Pariñas - Documentation</div>
 
 ---
 
